@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Magiczny Świąteczny Prezent dla Mojej Kochanej Aleksandry</title>
+    <style>
+        /* --- STYLES OGÓLNE I TŁO --- */
+        body {
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Georgia', serif;
+            color: #fff;
+            background: linear-gradient(135deg, #a80000, #ff5f6d); /* Romantyczny gradient czerwieni */
+            overflow: hidden; /* Ukrywa paski przewijania, bo serduszka są poza */
+        }
+
+        /* --- STYL EKRANU STARTOWEGO (PRZED OTWARCIEM) --- */
+        #start-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.95); /* Ciemne tło, by podkreślić prezent */
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            transition: opacity 1.5s ease-out;
+        }
+
+        #start-screen h1 {
+            font-size: 2.5em;
+            color: #FFD700; /* Złoty kolor */
+            margin-bottom: 30px;
+            animation: pulse 2s infinite; /* Pulsowanie tytułu */
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        /* STYL PRZYCISKU "OTWÓRZ PREZENT" */
+        #open-button {
+            padding: 15px 40px;
+            font-size: 1.5em;
+            font-weight: bold;
+            color: #8B0000; /* Ciemna czerwień */
+            background-color: #FFC0CB; /* Różowy kolor */
+            border: 5px solid #FFD700; /* Złota ramka */
+            border-radius: 10px;
+            cursor: pointer;
+            box-shadow: 0 0 20px rgba(255, 215, 0, 0.7);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        #open-button:hover {
+            background-color: #FF69B4; /* Gorący róż */
+            color: white;
+            transform: scale(1.1);
+        }
+
+        /* --- STYL GŁÓWNEJ ZAWARTOŚCI --- */
+        #main-content {
+            text-align: center;
+            opacity: 0;
+            transition: opacity 2s ease-in;
+            z-index: 1;
+        }
+
+        /* ANIMACJA NAPISU "KOCHAM CIĘ" */
+        #main-content h2 {
+            font-size: 5em;
+            color: #FFD700; /* Złoty kolor */
+            text-shadow: 0 0 15px #a80000, 0 0 30px #FF5F6D;
+            margin-bottom: 20px;
+            opacity: 0;
+            animation: slideIn 1.5s forwards 0.5s; /* Wejście napisu */
+        }
+
+        /* ANIMACJA DEDYKACJI */
+        #main-content p {
+            max-width: 600px;
+            font-size: 1.3em;
+            line-height: 1.6;
+            margin: 0 auto 40px;
+            color: #fff;
+            opacity: 0;
+            animation: fadeInText 2s forwards 2s; /* Pojawienie się tekstu */
+        }
+
+        #signature {
+            font-style: italic;
+            font-weight: bold;
+            font-size: 1.5em;
+            color: #FFC0CB;
+            opacity: 0;
+            animation: fadeInText 2s forwards 3s; /* Pojawienie się podpisu */
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateY(-50px) scale(0.8);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0) scale(1);
+                opacity: 1;
+            }
+        }
+
+        @keyframes fadeInText {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        /* --- ANIMACJA LATAJĄCYCH SERDUSZEK --- */
+        .heart {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background-color: #FF5F6D;
+            transform: rotate(-45deg);
+            z-index: 0;
+            pointer-events: none; /* Serduszka nie blokują klikania */
+            opacity: 0.8;
+            animation: floatUp 8s infinite linear;
+        }
+
+        .heart:before,
+        .heart:after {
+            content: "";
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background-color: #FF5F6D;
+            border-radius: 50%;
+        }
+
+        .heart:before {
+            top: -10px;
+            left: 0;
+        }
+
+        .heart:after {
+            top: 0;
+            left: 10px;
+        }
+
+        /* Różne wielkości i kolory dla urozmaicenia */
+        .heart:nth-child(4n) { background-color: #a80000; opacity: 0.6; width: 15px; height: 15px; }
+        .heart:nth-child(4n):before, .heart:nth-child(4n):after { background-color: #a80000; width: 15px; height: 15px; }
+        .heart:nth-child(3n) { background-color: #FFC0CB; opacity: 0.9; width: 25px; height: 25px; }
+        .heart:nth-child(3n):before, .heart:nth-child(3n):after { background-color: #FFC0CB; width: 25px; height: 25px; }
+
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(100vh) rotate(-45deg);
+                opacity: 0;
+            }
+            50% {
+                opacity: 0.8;
+            }
+            100% {
+                transform: translateY(-10vh) rotate(-45deg);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="start-screen">
+        <h1>✨ Magiczny Świąteczny Prezent ✨</h1>
+        <button id="open-button">
+            Kliknij, by Otworzyć!
+        </button>
+    </div>
+
+    <div id="main-content">
+        <h2>
+            <span style="color: #FFC0CB;">K</span>O<span style="color: #FFC0CB;">C</span>H<span style="color: #FFC0CB;">A</span>M <span style="color: #FFC0CB;">C</span>I<span style="color: #FFC0CB;">Ę</span>, Aleksandro!
+        </h2>
+
+        <p>
+            W tym wyjątkowym, magicznym czasie, kiedy świat otula się ciepłem świątecznych świateł, a serca biją mocniej z radości, pragnę podarować Ci coś więcej niż materialny przedmiot. Daję Ci moją miłość, która lśni jaśniej niż najpiękniejsza choinkowa gwiazda.<br><br>
+            Jesteś najcudowniejszym prezentem, jaki mogłem dostać od losu. Życzę Ci Świąt pełnych ciepła, uśmiechu, spokoju i tej niezmiennej, magicznej miłości, którą do Ciebie czuję. Kocham Cię moja super bohaterko!!!
+        </p>
+        
+        <p id="signature">
+            Na zawsze Twój.
+        </p>
+
+    </div>
+
+    <audio id="background-music" loop>
+        <source src="muzyka.mp3" type="audio/mpeg">
+        Twoja przeglądarka nie obsługuje elementu audio.
+    </audio>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const startScreen = document.getElementById('start-screen');
+            const openButton = document.getElementById('open-button');
+            const mainContent = document.getElementById('main-content');
+            const music = document.getElementById('background-music');
+
+            // --- FUNKCJA GENERUJĄCA SERDUSZKA ---
+            function createHearts() {
+                const numHearts = 30; // Ilość serduszek
+                for (let i = 0; i < numHearts; i++) {
+                    const heart = document.createElement('div');
+                    heart.classList.add('heart');
+                    
+                    // Losowe położenie startowe i opóźnienie animacji
+                    const x = Math.random() * 100; // Położenie X (w %)
+                    const delay = Math.random() * 8; // Opóźnienie (w sekundach)
+                    const duration = 5 + Math.random() * 5; // Czas trwania animacji
+
+                    heart.style.left = `${x}vw`;
+                    heart.style.animationDelay = `${delay}s`;
+                    heart.style.animationDuration = `${duration}s`;
+
+                    document.body.appendChild(heart);
+                }
+            }
+            
+            // --- OBSŁUGA KLIKNIĘCIA "OTWÓRZ PREZENT" ---
+            openButton.addEventListener('click', () => {
+                // 1. Odtwórz muzykę (ważne, że dzieje się to po interakcji użytkownika)
+                music.play().catch(error => {
+                    console.error("Błąd odtwarzania muzyki:", error);
+                });
+                
+                // 2. Ukryj ekran startowy z efektem przejścia
+                startScreen.style.opacity = '0';
+                
+                // 3. Po zniknięciu ekranu startowego, ukryj go całkowicie i pokaż główną zawartość
+                setTimeout(() => {
+                    startScreen.style.display = 'none';
+                    mainContent.style.opacity = '1';
+                }, 1500); // Czas musi być taki sam jak transition w CSS
+                
+                // 4. Uruchom animację serduszek
+                createHearts();
+            });
+
+        });
+    </script>
+
+</body>
+</html>
